@@ -41,12 +41,13 @@ header.top p{margin:6px 0 0;color:var(--mute)}
 <div class="wrap">
 <header class="top">
 <h1>내집마련 서류 체크리스트</h1>
-<p>잔금일 2/26(D-0) 기준. 큰 = 큰수빈, 작 = 작은수빈.</p>
+<p>잔금일 2/26(D-0) 기준. 큰 = 큰수빈, 작 = 작은수빈. 12/8 은행 답변 반영.</p>
 <ul class="keys">
 <li>본계약 <b>12/18(금) 20:00</b></li>
 <li>혼인신고 <b>12/24(목)</b></li>
 <li>기금e든든 접수 <b>12/29(화)</b></li>
-<li>은행 약정 <b>1/26~2/4</b></li>
+<li>은행 비대면 신규신청 <b>1/7 ~ 2/3 전후</b></li>
+<li>은행 약정 <b>1/26 이후</b></li>
 <li>실행·잔금 <b>2/26(금)</b></li>
 <li>전입 마감 <b>3/26(금)</b></li>
 </ul>
@@ -55,7 +56,7 @@ header.top p{margin:6px 0 0;color:var(--mute)}
 <div class="meter"><div class="meter-top"><span>필수 항목 진행</span><span id="cnt">0 / 0</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
 <label class="tog"><input type="checkbox" id="onlyreq"> 필수만 보기</label>
 </div></div>
-<div class="legend"><span>[계약] 매매계약</span><span>[혼인] 혼인신고</span><span>[기금] 기금e든든</span><span>[은행] 약정·실행</span><span>[법무사] 말소·등기</span></div>
+<div class="legend"><span>[계약] 매매계약</span><span>[혼인] 혼인신고</span><span>[기금] 기금e든든</span><span>[은행] 신청·약정·실행</span><span>[법무사] 말소·등기</span></div>
 
 <style>
 .day{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 16px;margin-top:16px}
@@ -92,15 +93,19 @@ body.onlyreq .opt-block{display:none}
 <div class="card"><h2>사전 점검</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>등본으로 세대주 여부 확인(부모 세대에 속해 있으면 세대 분리 검토)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>기금e든든 로그인과 공동인증서 점검(PC 권장)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">작</span>홈택스 소득금액증명원 시험 발급</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>이체 한도 확인(계약금 3,850만 원)</span></label></li>
+<li><label><input type="checkbox" data-k="n6" checked><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>12/8 국민은행 안산 인근 지점 확인 완료: 디딤돌 취급 가능, 방공제 2,800만 원</span></label></li>
+<li><label><input type="checkbox" data-k="i0"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>등본으로 세대주 여부 확인(부모 세대에 속해 있으면 세대 분리 검토)</span></label></li>
+<li><label><input type="checkbox" data-k="i1"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>기금e든든 로그인과 공동인증서 점검(PC 권장)</span></label></li>
+<li><label><input type="checkbox" data-k="i2"><span class="tx"><span class="tag">[기금]</span><span class="who">작</span>홈택스 소득금액증명원 시험 발급</span></label></li>
+<li><label><input type="checkbox" data-k="i3"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>이체 한도 확인(계약금 3,850만 원)</span></label></li>
+<li><label><input type="checkbox" data-k="n7"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>자기자금 확인: LTV 70% 최대 한도(3.045억 원)에서 방공제 2,800만 원을 뺀 대출 약 2.765억 원 기준, 자기자금 합계 약 1.585억 원(잔금일 약 1.15억 원, 계약금 4,350만 원 별도)</span></label></li>
+<li><label><input type="checkbox" data-k="n13"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>부대비용 준비(생애최초 감면 적용 추정): 중개보수 약 174만 원(4.35억 × 0.4%, 부가세 별도), 취득세·지방교육세 약 280만 원(취득세 감면 200만 원 반영, 면적 85㎡ 이하 가정), 법무사 보수·채권 할인·인지 등 약 80~150만 원 → 합계 약 550~650만 원(감면 전에는 약 750~850만 원)</span></label></li>
 </ul>
+<p class="note">위 한도는 가정 계산입니다. 소득 기준 한도와 최종 담보 평가는 심사 후 확정됩니다.</p>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="who">큰·작</span>기존 대출 유무 정리(있으면 잔액증명서 준비)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="who">큰</span>일반 담보 가조회(디딤돌이 막힐 때를 대비한 전환용)</span></label></li>
+<li><label><input type="checkbox" data-k="i4"><span class="tx"><span class="who">큰·작</span>기존 대출 유무 정리(있으면 잔액증명서 준비)</span></label></li>
+<li><label><input type="checkbox" data-k="i5"><span class="tx"><span class="who">큰</span>일반 담보 가조회(디딤돌이 막힐 때를 대비한 전환용)</span></label></li>
 </ul></div>
 </div>
 </section>
@@ -110,16 +115,16 @@ body.onlyreq .opt-block{display:none}
 <div class="card key"><h2>본계약 20:00</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>낮: 부채증명서 수령(채권 잔액 합계가 잔금 3.915억 원 이하인지 확인), 등기부 재발급</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>20:00 전자계약: 신분증, 본인인증, 외국인등록증과 소유자 대조, 계좌 예금주 일치 확인 후 계약금 입금</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[법무사]</span>질문 3개: 2/26 당일 말소(질권 포함) 가능 여부, 잔금을 채권자에게 직접 송금, 비용 총액과 부담자</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>중개사 질문: 잔금일 대리인 참석 가능 여부와 위임장 양식</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>받을 것: 매매계약서, 계약금 영수증, 부동산거래계약신고필증, 확인·설명서</span></label></li>
+<li><label><input type="checkbox" data-k="i6"><span class="tx"><span class="tag">[계약]</span>낮: 부채증명서 수령(채권 잔액 합계가 잔금 3.915억 원 이하인지 확인), 등기부 재발급</span></label></li>
+<li><label><input type="checkbox" data-k="i7"><span class="tx"><span class="tag">[계약]</span><span class="who">큰</span>20:00 전자계약: 신분증, 본인인증, 외국인등록증과 소유자 대조, 계좌 예금주 일치 확인 후 계약금 입금</span></label></li>
+<li><label><input type="checkbox" data-k="i8"><span class="tx"><span class="tag">[법무사]</span>질문 3개: 2/26 당일 말소(질권 포함) 가능 여부, 잔금을 채권자에게 직접 송금, 비용 총액과 부담자</span></label></li>
+<li><label><input type="checkbox" data-k="i9"><span class="tx"><span class="tag">[계약]</span>중개사 질문: 잔금일 대리인 참석 가능 여부와 위임장 양식, 중개보수 금액(부가세 포함 여부)과 지급 시점</span></label></li>
+<li><label><input type="checkbox" data-k="i10"><span class="tx"><span class="tag">[계약]</span>받을 것: 매매계약서, 계약금 영수증, 부동산거래계약신고필증, 확인·설명서</span></label></li>
 </ul>
 <p class="note warn">서명 기준: 신분·예금주 일치, 채권 잔액, 법무사 의견 중 하나라도 불확실하면 서명을 보류합니다.</p>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>중개사 질문: 주택 자금조달계획서 제출 대상인지</span></label></li>
+<li><label><input type="checkbox" data-k="i11"><span class="tx"><span class="tag">[계약]</span>중개사 질문: 주택 자금조달계획서 제출 대상인지</span></label></li>
 </ul></div>
 </div>
 </section>
@@ -129,7 +134,7 @@ body.onlyreq .opt-block{display:none}
 <div class="card"><h2>혼인신고 준비</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[혼인]</span>혼인신고서 작성, 증인 2인 서명 준비</span></label></li>
+<li><label><input type="checkbox" data-k="i12"><span class="tx"><span class="tag">[혼인]</span>혼인신고서 작성, 증인 2인 서명 준비</span></label></li>
 </ul>
 </div>
 </section>
@@ -139,7 +144,7 @@ body.onlyreq .opt-block{display:none}
 <div class="card key"><h2>혼인신고</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[혼인]</span><span class="who">큰·작</span>신분증 두 사람, 혼인신고서, 증인 2인(업무시간 내 접수)</span></label></li>
+<li><label><input type="checkbox" data-k="i13"><span class="tx"><span class="tag">[혼인]</span><span class="who">큰·작</span>신분증 두 사람, 혼인신고서, 증인 2인(업무시간 내 접수)</span></label></li>
 </ul>
 <p class="note">12/25(금)은 공휴일이라 혼인 반영은 12/28(월) 이후입니다.</p>
 </div>
@@ -150,42 +155,60 @@ body.onlyreq .opt-block{display:none}
 <div class="card"><h2>접수 준비</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>혼인관계증명서 반영 확인(두 사람)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span>업로드용 PDF 준비: 청약저축 납입증명서, 매매계약서·계약금 영수증, 신고필증</span></label></li>
+<li><label><input type="checkbox" data-k="i14"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>혼인관계증명서 반영 확인(두 사람)</span></label></li>
+<li><label><input type="checkbox" data-k="i15"><span class="tx"><span class="tag">[기금]</span>업로드용 PDF 준비: 주택청약(종합)저축 납입(거래)확인서, 매매계약서·계약금 영수증, 신고필증</span></label></li>
+<li><label><input type="checkbox" data-k="n8"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>작은수빈 휴대폰 번호 확인(정보제공동의 링크 수신용)</span></label></li>
+<li><label><input type="checkbox" data-k="n9"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>기금e든든과 국민은행 비대면 점검·중단 공지 확인</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>재직증명서, 근로계약서, 급여명세서(입사 1년 미만이거나 소득 변동이 클 때)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>기존 대출 잔액증명서(대출이 있는 경우)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">작</span>재학증명서, 지급처별 원천징수영수증(요구 시)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span>자기자금 출처 통장 내역(증여를 받았거나 소명 요청이 온 경우, 증여 시 증여계약서와 증여세 신고 포함)</span></label></li>
+<li><label><input type="checkbox" data-k="i16"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>재직증명서, 근로계약서, 급여명세서(입사 1년 미만이거나 소득 변동이 클 때)</span></label></li>
+<li><label><input type="checkbox" data-k="i17"><span class="tx"><span class="tag">[기금]</span><span class="who">큰·작</span>기존 대출 잔액증명서(대출이 있는 경우)</span></label></li>
+<li><label><input type="checkbox" data-k="i18"><span class="tx"><span class="tag">[기금]</span><span class="who">작</span>재학증명서, 지급처별 원천징수영수증(요구 시)</span></label></li>
+<li><label><input type="checkbox" data-k="i19"><span class="tx"><span class="tag">[기금]</span>자기자금 출처 통장 내역(증여를 받았거나 소명 요청이 온 경우, 증여 시 증여계약서와 증여세 신고 포함)</span></label></li>
+<li><label><input type="checkbox" data-k="n11"><span class="tx"><span class="tag">[은행]</span>청약 우대금리 해당 여부 지점 확인(가입기간·납입회차 기준, 해당되지 않으면 우대 없이 금리 계산)</span></label></li>
 </ul></div>
 </div>
 </section>
 
 <section class="day">
 <div class="rail"><div class="dt">12/29(화)</div><span class="dd">D-59</span></div>
-<div class="card key"><h2>기금e든든 접수</h2>
+<div class="card key"><h2>기금e든든 접수(사전자산심사 신청)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>신청 후 <span class="who">작</span>정보제공동의를 같은 날 완료</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span>자동 제출 항목 동의(등본, 가족관계증명서, 소득금액증명원 등), 접수 완료 화면 저장</span></label></li>
+<li><label><input type="checkbox" data-k="i20"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>신청 후 <span class="who">작</span>정보제공동의를 같은 날 완료(작은수빈 휴대폰으로 링크 수신)</span></label></li>
+<li><label><input type="checkbox" data-k="i21"><span class="tx"><span class="tag">[기금]</span>자동 제출 항목 동의(등본, 가족관계증명서, 소득금액증명원 등), 접수 완료 화면 저장</span></label></li>
 </ul>
-<p class="note warn">접수 마감선은 1/7(목, D-50)입니다.</p>
+<p class="note warn">대출 희망일은 2/26을 직접 입력합니다(신청일로부터 최소 50일 이후). 접수일과 희망일의 최대 간격은 확인하지 못했으니, 입력이 막히면 입력 가능한 날로 접수하세요. 접수 마감선은 1/7(D-50)입니다.</p>
 </div>
 </section>
 
 <section class="day">
-<div class="rail"><div class="dt">12/30(수)~1/25(월)</div><span class="dd">D-58 ~ D-32</span></div>
+<div class="rail"><div class="dt">12/30(수)~1/6(수)</div><span class="dd">D-58 ~ D-51</span></div>
 <div class="card"><h2>사전심사 대기</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>결과 확인, 알림톡 보완 요청에 바로 대응</span></label></li>
+<li><label><input type="checkbox" data-k="i22"><span class="tx"><span class="tag">[기금]</span><span class="who">큰</span>결과 확인, 알림톡 보완 요청에 바로 대응</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[기금]</span>보완 요청 시: 금융자산 잔액증명서, 자동차등록원부, 이의신청 서류</span></label></li>
+<li><label><input type="checkbox" data-k="i23"><span class="tx"><span class="tag">[기금]</span>보완 요청 시: 금융자산 잔액증명서, 자동차등록원부, 이의신청 서류</span></label></li>
+<li><label><input type="checkbox" data-k="n5"><span class="tx"><span class="tag">[기금]</span>부적격 통지 시 10영업일 이내 이의제기(본인이 기금e든든에 직접 업로드, 영업점 방문 시 대행 가능, 팩스·우편 불가)</span></label></li>
 </ul></div>
+</div>
+</section>
+
+<section class="day">
+<div class="rail"><div class="dt">1/7(목)~2/3(수) 전후</div><span class="dd">D-50 ~ D-23</span></div>
+<div class="card key"><h2>은행 비대면 신규신청</h2>
+<h3 class="grp req">필수</h3>
+<ul class="items">
+<li><label><input type="checkbox" data-k="n1"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>적격 판정 확인 후 국민은행 비대면 신규신청(1/7부터 가능, 희망일 2/26)</span></label></li>
+<li><label><input type="checkbox" data-k="n2"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>정보제공동의 링크로 동의 완료</span></label></li>
+<li><label><input type="checkbox" data-k="n3"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>배정된 심사 담당자에게 문의: 약정 방식(비대면 또는 방문), 대리 가능 여부, 전입 서류 제출 방법</span></label></li>
+<li><label><input type="checkbox" data-k="n4"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>담보 평가 결과와 최종 한도 확인(방공제 2,800만 원 반영)</span></label></li>
+</ul>
+<p class="note warn">신규신청은 희망일 15영업일 전까지만 가능해서 마감이 2/3 전후입니다. 정확한 날짜는 은행에 확인하세요. 이 시점까지 승인이 불확실하면 일반 담보로 전환할지 판단합니다.</p>
 </div>
 </section>
 
@@ -194,31 +217,32 @@ body.onlyreq .opt-block{display:none}
 <div class="card"><h2>은행용 서류 발급 (약정 직전)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>주민등록등본, 인감증명서(대출용) 또는 본인서명사실확인서, 재직증명서 원본, 소득 증빙 원본, 건강보험자격득실확인서</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>소득금액증명원, 건강보험자격득실확인서</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>혼인관계증명서, 가족관계증명서</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>위임 서류 2~3통: 위임장(작은수빈 인적사항, 위임 범위), 위임용 인감증명서 또는 본인서명사실확인서, 신분증 사본, 인감도장</span></label></li>
+<li><label><input type="checkbox" data-k="i24"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>주민등록등본, 재직증명서 원본, 소득 증빙 원본, 건강보험자격득실확인서(담당자가 요청하면 사진을 찍어 비대면 제출)</span></label></li>
+<li><label><input type="checkbox" data-k="i25"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>소득금액증명원, 건강보험자격득실확인서</span></label></li>
+<li><label><input type="checkbox" data-k="i26"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>혼인관계증명서, 가족관계증명서</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span>인감증명서 대신 본인서명사실확인서가 인정되는지 은행에 확인</span></label></li>
+<li><label><input type="checkbox" data-k="i27"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>지점 방문 약정이나 2/26 대리가 필요할 때: 인감증명서(대출용) 또는 본인서명사실확인서, 위임장(작은수빈 인적사항, 위임 범위), 신분증 사본, 인감도장을 2~3통</span></label></li>
+<li><label><input type="checkbox" data-k="i28"><span class="tx"><span class="tag">[은행]</span>인감증명서 대신 본인서명사실확인서가 인정되는지 은행에 확인</span></label></li>
 </ul></div>
 </div>
 </section>
 
 <section class="day">
-<div class="rail"><div class="dt">1/26(화)~2/4(목)</div><span class="dd">D-31 ~ D-22</span></div>
-<div class="card key"><h2>은행 약정 방문 (국민은행, 1/26 이후)</h2>
+<div class="rail"><div class="dt">1/26(화)~2/3(수) 전후</div><span class="dd">D-31 ~ D-23</span></div>
+<div class="card key"><h2>은행 약정 (비대면 우선, 1/26 이후)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span>신분증, 인감도장, 인감증명서(대출용), 등본, 매매계약서 사본·영수증, 신고필증, 최신 등기부, 청약저축 납입증명서</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>대리 시: 위임 서류 일체 지참</span></label></li>
+<li><label><input type="checkbox" data-k="n12"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>담당자 안내에 따라 약정 진행(링크로 서류 사진 제출, 비대면이 안 되면 지점 방문)</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span>방문 전 지점에 지참 목록과 대리 약정 가능 여부 확인(대리가 안 되면 큰수빈 반차)</span></label></li>
+<li><label><input type="checkbox" data-k="i29"><span class="tx"><span class="tag">[은행]</span>지점 방문 시 지참: 신분증, 인감도장, 인감증명서(대출용), 등본, 매매계약서 사본·영수증, 신고필증, 최신 등기부, 주택청약(종합)저축 납입(거래)확인서</span></label></li>
+<li><label><input type="checkbox" data-k="i30"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>대리가 필요한 경우: 위임 서류 일체 지참</span></label></li>
+<li><label><input type="checkbox" data-k="i31"><span class="tx"><span class="tag">[은행]</span>방문 전 지점에 지참 목록과 대리 약정 가능 여부 확인(대리가 안 되면 큰수빈 반차)</span></label></li>
 </ul></div>
-<p class="note warn">2/4(목): 약정이 풀리지 않으면 일반 담보로 전환할지 판단합니다.</p>
+<p class="note warn">작은수빈은 공동명의자가 아니라서 비대면 정보제공동의만 하면 방문을 생략할 수 있다고 안내받았습니다.</p>
 </div>
 </section>
 
@@ -229,12 +253,12 @@ body.onlyreq .opt-block{display:none}
 <div class="card"><h2>실행 준비</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[법무사]</span>매도인 말소 서류(해지증서, 질권자 승낙서), 등기필증, 외국인등록증 사본, 서명 확인서류 수령 확인</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>2/24~2/25: 등기부 재발급(새 권리 확인), 이체 한도 확인</span></label></li>
+<li><label><input type="checkbox" data-k="i32"><span class="tx"><span class="tag">[법무사]</span>매도인 말소 서류(해지증서, 질권자 승낙서), 등기필증, 외국인등록증 사본, 서명 확인서류 수령 확인</span></label></li>
+<li><label><input type="checkbox" data-k="i33"><span class="tx"><span class="tag">[계약]</span>2/24~2/25: 등기부 재발급(새 권리 확인), 이체 한도 확인</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span>관리비 정산 확인서</span></label></li>
+<li><label><input type="checkbox" data-k="i34"><span class="tx"><span class="tag">[계약]</span>관리비 정산 확인서</span></label></li>
 </ul></div>
 </div>
 </section>
@@ -244,33 +268,37 @@ body.onlyreq .opt-block{display:none}
 <div class="card key"><h2>대출 실행 · 잔금 (작 대리 참석)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[은행]</span>자기자금 잔금은 오전 일찍 이체(영업시간 이후 입금은 당일 처리가 안 될 수 있음)</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[법무사]</span><span class="who">작</span>신분증, 도장, 위임 서류 지참, 법무사 서류 서명</span></label></li>
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[계약]</span><span class="who">작</span>잔금 영수증, 열쇠 수령</span></label></li>
+<li><label><input type="checkbox" data-k="i35"><span class="tx"><span class="tag">[은행]</span>자기자금 잔금(약 1.15억 원)과 부대비용(중개보수, 법무사비, 세금, 감면 적용 약 550~650만 원)은 합쳐 약 1.21~1.22억 원(모두 가정치), 오전 일찍 이체(영업시간 이후 입금은 당일 처리가 안 될 수 있음)</span></label></li>
+<li><label><input type="checkbox" data-k="i36"><span class="tx"><span class="tag">[법무사]</span><span class="who">작</span>신분증, 도장, 위임 서류 지참, 법무사 서류 서명</span></label></li>
+<li><label><input type="checkbox" data-k="i37"><span class="tx"><span class="tag">[계약]</span><span class="who">작</span>잔금 영수증, 열쇠 수령</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="tag">[법무사]</span>취득세 감면(생애최초) 적용 여부 확인</span></label></li>
+<li><label><input type="checkbox" data-k="i38"><span class="tx"><span class="tag">[법무사]</span>취득세 감면(생애최초) 적용 여부 확인</span></label></li>
 </ul></div>
 </div>
 </section>
 
 <section class="day">
 <div class="rail"><div class="dt">3/26(금)</div><span class="dd">D+28</span></div>
-<div class="card"><h2>전입</h2>
+<div class="card"><h2>전입 · 사후 서류</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox"><span class="tx"><span class="who">큰·작</span>전입신고(주민센터 또는 정부24)</span></label></li>
+<li><label><input type="checkbox" data-k="i39"><span class="tx"><span class="who">큰·작</span>전입신고(주민센터 또는 정부24), 작은수빈도 같은 주소로 전입해 등본에 배우자 등재</span></label></li>
+<li><label><input type="checkbox" data-k="n10"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>실행일로부터 1개월 안에 전입세대열람표와 주민등록등본 제출(담당자 링크로 사진 촬영 제출)</span></label></li>
 </ul>
 </div>
 </section>
 
 <div class="foot"><h2>확인이 필요한 부분</h2>
 <ul>
-<li>인감증명서와 본인서명사실확인서의 인정 범위</li>
-<li>대리 약정과 대리 실행이 되는지(은행, 법무사)</li>
-<li>서류별 유효기간(보통 발급 후 1개월)</li>
-<li>기금e든든 접수 화면에서 자동 제출되는 항목과 직접 올릴 항목</li>
+<li>접수일과 희망일 사이 최대 간격(입력이 막히는지)</li>
+<li>비대면 신규신청 마감일(희망일 15영업일 전, 설 연휴 계산에 따라 2/3 전후)</li>
+<li>비대면 약정 가능 여부와 대리 약정 가능 여부</li>
+<li>부대비용: 법무사 견적서(보수, 채권 할인, 인지 포함 총액), 전용면적(85㎡ 초과면 농특세 추가), 생애최초 취득세 감면 해당 여부</li>
+<li>청약 우대금리 해당 여부(가입일 2024.2.22, 25회차 기준 충족 불확실)</li>
+<li>소득 기준 한도와 최종 담보 평가 결과(방공제 외 변수)</li>
+<li>인감증명서와 본인서명사실확인서의 인정 범위, 서류별 유효기간</li>
 <li>필수와 조건부의 경계는 은행 안내가 최종 기준입니다.</li>
 </ul></div>
 </div>
@@ -282,7 +310,10 @@ var boxes=[].slice.call(document.querySelectorAll(".items input[type=checkbox]")
 var onlyreq=document.getElementById("onlyreq");
 var saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){saved={}}
-boxes.forEach(function(b,i){if(saved["i"+i])b.checked=true;});
+boxes.forEach(function(b){
+  var k=b.getAttribute("data-k");
+  if(k&&Object.prototype.hasOwnProperty.call(saved,k)){b.checked=!!saved[k];}
+});
 if(saved.onlyreq){onlyreq.checked=true;document.body.classList.add("onlyreq");}
 function update(){
   var req=boxes.filter(function(b){return !b.closest(".opt-block")});
@@ -291,7 +322,7 @@ function update(){
   document.getElementById("fill").style.width=(req.length?Math.round(done*100/req.length):0)+"%";
 }
 function save(){
-  var s={};boxes.forEach(function(b,i){if(b.checked)s["i"+i]=1;});
+  var s={};boxes.forEach(function(b){var k=b.getAttribute("data-k");if(k)s[k]=b.checked?1:0;});
   if(onlyreq.checked)s.onlyreq=1;
   try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
