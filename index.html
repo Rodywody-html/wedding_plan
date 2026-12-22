@@ -47,7 +47,7 @@ header.top p{margin:6px 0 0;color:var(--mute)}
 <li>혼인신고 <b>12/15(화)</b></li>
 <li>기금e든든 접수 <b>12/23(수)</b></li>
 <li>은행 서류 발급·준비 <b>1/26(화)</b></li>
-<li>은행 방문(신청·약정) <b>1/27(수) ~ 1/29(금)</b></li>
+<li>주민센터 → 은행 방문(신청·약정) <b>1/27(수) 오전 (예비 1/28~1/29)</b></li>
 <li>실행·잔금 <b>2/26(금)</b></li>
 <li>전입 마감 <b>3/26(금)</b></li>
 </ul>
@@ -196,21 +196,35 @@ body.onlyreq .opt-block{display:none}
 
 <section class="day">
 <div class="rail"><div class="dt">1/26(화)</div><span class="dd">D-31</span></div>
-<div class="card"><h2>은행 방문용 서류 발급·준비 (방문 전날)</h2>
+<div class="card"><h2>은행 방문용 인터넷 발급 서류 준비 (방문 전날)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox" data-k="i24"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>주민등록등본, 재직증명서 원본, 소득 증빙 원본(2025년·2026년 2년치), 건강보험자격득실확인서</span></label></li>
-<li><label><input type="checkbox" data-k="i25"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>소득 증빙 2025년·2026년 2년치(소득금액증명원 등, 2026년분은 발급 가능한 서류를 은행에 확인), 재학증명서(재직 입증 대체), 건강보험자격득실확인서</span></label></li>
-<li><label><input type="checkbox" data-k="i26"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>혼인관계증명서, 가족관계증명서</span></label></li>
+<li><label><input type="checkbox" data-k="i24"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>주민등록등본(1개월 이내), 소득 증빙 원본(2025년·2026년 2년치), 건강보험자격득실확인서(본인·배우자 필수), 재직증명서(건강보험자격득실확인서에서 재직회사가 확인되면 생략 가능, 발급 시 회사 사업자등록증 사본 첨부)</span></label></li>
+<li><label><input type="checkbox" data-k="i25"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>사업소득 증빙 2025년·2026년 2년치(사업소득원천징수영수증 또는 소득금액증명원, 2026년분은 발급 가능한 서류를 은행에 확인), 건강보험자격득실확인서(필수), 재학증명서(은행 안내문에 없음, 필요 여부 은행 확인)</span></label></li>
+<li><label><input type="checkbox" data-k="i26"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>혼인관계증명서(상세형으로 발급), 가족관계증명서(1개월 이내 발급분)</span></label></li>
 <li><label><input type="checkbox" data-k="n21"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>주민등록초본(각각)</span></label></li>
-<li><label><input type="checkbox" data-k="n22"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>주민등록등본(세대 분리 시 배우자 등본 추가, 같은 세대로 합쳐지면 은행에 필요 여부 확인)</span></label></li>
-<li><label><input type="checkbox" data-k="n23"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>담보주택 전입세대열람내역서(집주인 거주 중이라 기존 거주자 확인용, 1/26 서류 발급 때 함께 발급)</span></label></li>
+<li><label><input type="checkbox" data-k="n22"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>주민등록등본(세대 분리 상태라 필요, 1개월 이내 발급분)</span></label></li>
+<li><label><input type="checkbox" data-k="n25"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>청약 통장사본·거래내역서(농협 발급, 납입 회차·가입기간 확인용, 12/21 거래확인서와 함께 지참)</span></label></li>
+<li><label><input type="checkbox" data-k="n26"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>은행에 확인: 큰수빈 재직증명서 생략 가능 여부, 작은수빈 재학증명서 필요 여부</span></label></li>
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
 <li><label><input type="checkbox" data-k="i27"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>부부 동반 방문이 어려워 대리가 필요할 때만: 인감증명서(대출용) 또는 본인서명사실확인서, 위임장(작은수빈 인적사항, 위임 범위), 신분증 사본, 인감도장을 2~3통</span></label></li>
-<li><label><input type="checkbox" data-k="i28"><span class="tx"><span class="tag">[은행]</span>인감증명서 대신 본인서명사실확인서가 인정되는지 은행에 확인</span></label></li>
+<li><label><input type="checkbox" data-k="i28"><span class="tx"><span class="tag">[은행]</span>인감증명서 대신 본인서명사실확인서(최근 3개월 이내)도 인정됨(국민은행 안내문으로 확인 완료)</span></label></li>
 </ul></div>
+<p class="note">장수(여유 1장 포함, 가정치) 큰수빈: 등본 2, 초본 3(법무사용 포함), 소득 증빙 2025년 2·2026년 2, 건강보험자격득실확인서 2, 혼인관계증명서 2, 가족관계증명서 2, 재직증명서 0~2(생략 여부 확인). 작은수빈: 등본 2, 초본 2, 소득 증빙 2025년 2·2026년 2, 건강보험자격득실확인서 2, 혼인관계증명서 2, 가족관계증명서 2, 재학증명서 0~2(필요 여부 확인). 공통: 청약 거래확인서·통장사본·거래내역서 각 2, 최신 등기부 2. 사본: 매매계약서 3, 신고필증 3, 계약금 영수증 2. 법무사용 서류는 견적 때 목록을 받아 조정합니다.</p>
+</div>
+</section>
+
+<section class="day">
+<div class="rail"><div class="dt">1/27(수) 오전</div><span class="dd">D-30</span></div>
+<div class="card key"><h2>주민센터 방문 (은행 가기 전)</h2>
+<h3 class="grp req">필수</h3>
+<ul class="items">
+<li><label><input type="checkbox" data-k="n23"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>담보주택 전입세대확인서 2장(동거인 포함, 1개월 이내 발급분, 계약서 사본·신분증 지참)</span></label></li>
+<li><label><input type="checkbox" data-k="n27"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>인감증명서(대출용) 3장(은행 약정 1, 법무사 근저당 설정 1, 여유 1, 인감도장 등록 완료, 대리 위임용을 요구하면 1장 추가)</span></label></li>
+</ul>
+<p class="note">개청 시간에 맞춰 먼저 방문하고 은행 예약은 오전 10~11시로 잡습니다. 은행 안내문 기준으로 인감증명서 대신 본인서명사실확인서(최근 3개월 이내)도 인정됩니다.</p>
 </div>
 </section>
 
@@ -219,9 +233,9 @@ body.onlyreq .opt-block{display:none}
 <div class="card key"><h2>은행 방문 (신청·약정)</h2>
 <h3 class="grp req">필수</h3>
 <ul class="items">
-<li><label><input type="checkbox" data-k="n1"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>적격 판정 확인 후 국민은행 지점 방문 신청(1/27~1/29 중 하루, 희망일 2/26, 신청과 약정을 같은 날 하는지 확인)</span></label></li>
+<li><label><input type="checkbox" data-k="n1"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>적격 판정 확인 후 국민은행 지점 방문 신청(1/27 오전 주민센터 후 방문 권장, 1/28~1/29는 예비, 희망일 2/26, 신청과 약정을 같은 날 하는지 확인)</span></label></li>
 <li><label><input type="checkbox" data-k="n2"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>정보제공동의 완료(링크 또는 방문 현장에서 함께 진행)</span></label></li>
-<li><label><input type="checkbox" data-k="n3"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>배정된 심사 담당자에게 문의: 신청·약정을 같은 날 하는지, 서류 발급 후 유효기간, 전입 서류 제출 방법</span></label></li>
+<li><label><input type="checkbox" data-k="n3"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>배정된 심사 담당자에게 문의: 신청·약정을 같은 날 하는지, 승인부터 약정까지 소요 기간, 인지세·채권 비용 납부 시점, 전입 서류 제출 방법</span></label></li>
 <li><label><input type="checkbox" data-k="n14"><span class="tx"><span class="tag">[법무사]</span><span class="who">큰</span>은행에 문의: 소유권이전 등기도 은행 법무사가 필수인지, 직접 선임해도 되는지(근저당 설정만 은행 법무사), 설정 법무사 비용을 은행이 부담하는지, 은행 법무사 선택 시 소유권이전 포함 총 견적</span></label></li>
 <li><label><input type="checkbox" data-k="n15"><span class="tx"><span class="tag">[법무사]</span><span class="who">큰</span>은행이 직접 선임을 허용하면 바로 법무통에서 소유권이전 법무사 견적 비교(조건: 매도인 말소 비용 분리, 질권 말소 포함 3건 동시 접수 가능, 2/26 당일 처리)</span></label></li>
 <li><label><input type="checkbox" data-k="n4"><span class="tx"><span class="tag">[은행]</span><span class="who">큰</span>담보 평가 결과와 최종 한도 확인(방공제 2,800만 원 반영)</span></label></li>
@@ -239,7 +253,7 @@ body.onlyreq .opt-block{display:none}
 </ul>
 <div class="opt-block"><h3 class="grp opt">조건부 · 해당되거나 요구 시</h3>
 <ul class="items">
-<li><label><input type="checkbox" data-k="i29"><span class="tx"><span class="tag">[은행]</span>지점 방문 시 지참(부부 동반, 두 사람 신분증): 신분증, 인감도장, 인감증명서(대출용), 등본, 매매계약서 사본·영수증, 신고필증, 최신 등기부, 주택청약(종합)저축 납입(거래)확인서</span></label></li>
+<li><label><input type="checkbox" data-k="i29"><span class="tx"><span class="tag">[은행]</span>지점 방문 시 지참(부부 동반, 두 사람 신분증): 신분증, 인감도장, 인감증명서(대출용), 등본, 매매계약서 사본·영수증, 신고필증, 최신 등기부, 주택청약(종합)저축 납입(거래)확인서·통장사본·거래내역서</span></label></li>
 <li><label><input type="checkbox" data-k="i30"><span class="tx"><span class="tag">[은행]</span><span class="who">작</span>부부 동반 방문이 어려울 때만 위임 서류 일체 지참</span></label></li>
 <li><label><input type="checkbox" data-k="i31"><span class="tx"><span class="tag">[은행]</span>방문 전 지점에 지참 목록 확인, 부부 동반 방문 일정(1/27~1/29) 예약, 두 사람 모두 반차 조정</span></label></li>
 <li><label><input type="checkbox" data-k="n24"><span class="tx"><span class="tag">[은행]</span><span class="who">큰·작</span>약정은 부부가 함께 지점 방문(작은수빈 직접 참석), 두 사람 신분증 지참</span></label></li>
